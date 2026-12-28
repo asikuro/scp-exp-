@@ -1,0 +1,42 @@
+name: Build DLL
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SL_REFERENCES: ${{ github.workspace }}/refs
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      # Ten sam zestaw bibliotek gry, ktorego uzywa projekt EXILED.
+      - name: Pobierz biblioteki SCP:SL
+        run: |
+          curl -fsSL https://exmod-team.github.io/SL-References/Master.zip -o "$RUNNER_TEMP/refs.zip"
+          unzip -q "$RUNNER_TEMP/refs.zip" -d "$RUNNER_TEMP/refs"
+          mkdir -p "$SL_REFERENCES"
+          find "$RUNNER_TEMP/refs" -name '*.dll' -exec cp {} "$SL_REFERENCES/" \;
+          cd "$SL_REFERENCES"
+          if [ ! -f Assembly-CSharp.dll ] && [ -f Assembly-CSharp-Publicized.dll ]; then
+            cp Assembly-CSharp-Publicized.dll Assembly-CSharp.dll
+          fi
+          ls
+
+      - name: Kompilacja
+        run: dotnet build ScpExpansion.csproj -c Release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ScpExpansion
+          path: bin/Release/net48/ScpExpansion.dll
+          if-no-files-found: error

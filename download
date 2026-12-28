@@ -1,0 +1,6 @@
+bin/
+obj/
+refs/
+build.log
+*.dll
+!Klient/*.dll

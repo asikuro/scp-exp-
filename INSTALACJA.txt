@@ -1,0 +1,49 @@
+SCP-966 I SCP-682: INSTRUKCJA DLA GRACZA
+========================================
+Windows x64, SCP: Secret Laboratory 14.2.7-14.2.8.
+
+INSTALACJA (raz)
+1. Skopiuj cały folder gry w inne miejsce. Mody instalujesz tylko w kopii.
+   Nie wchodź nią na zwykłe serwery.
+2. Zainstaluj .NET 6 Desktop Runtime x64 (6.0.36 lub nowszy z linii 6). Sama wersja 8 nie wystarczy.
+3. Ze strony https://github.com/AnomalyLabsIO/Anomaly pobierz ModLaunch
+   i anomaly-client-<wersja>.zip (ta sama wersja, co na serwerze).
+4. Plik ModLaunch połóż obok SCPSL.exe, a ZIP rozpakuj w tym samym folderze.
+5. Uruchom SCPSL-ModLaunch.exe i wybierz Launch. Pierwszy raz trwa kilka minut. Zamknij grę.
+6. Skopiuj SCP0966.Client.dll i SCP0682.Client.dll do folderu Mods.
+
+GRANIE
+1. Uruchom grę przez ModLaunch.
+2. Servers -> Direct Connect -> wpisz adres serwera od właściciela.
+
+SZYBKI TEST BEZ SERWERA
+Servers -> Create Server, a w grze naciśnij F8. SCP-682 stanie 5 m przed Tobą i pokaże ruchy.
+Jeśli modelu nie ma, wyślij właścicielowi serwera plik MelonLoader/Latest.log.
+
+
+INSTRUKCJA DLA WŁAŚCICIELA SERWERA
+==================================
+1. Zatrzymaj serwer. W config_gameplay.txt ustaw: online_mode: false
+2. Pobierz anomaly-server-<wersja>.zip z https://github.com/AnomalyLabsIO/Anomaly
+   i rozpakuj do głównego folderu LabAPI, zachowując układ folderów.
+3. Wgraj ScpExpansion.dll do folderu pluginów. NIE wgrywaj SCP0966.Server.dll ani SCP0682.Server.dll.
+4. Uruchom serwer. W konsoli ma być: "Anomaly.Server enabled".
+5. Wyślij znajomym ScpExpansion-Gracze.zip i adres serwera.
+
+W Offline Mode nie działa zwykłe logowanie, więc bany i whitelista po UserID też nie.
+Podawaj adres tylko znajomym. Uprawnienia Remote Admin ustawia się przez Anomaly:
+https://docs.anomalylabs.io/server/03-configuration/
+
+TEST NA SERWERZE (Remote Admin)
+  scpx spawn 682 <id innego gracza> here
+  scpx spawn 966 <id innego gracza> here
+SCP-682 widzą wszyscy. SCP-966 widzą SCP, obserwatorzy i ludzie w goglach SCP-1344.
+Grający nie widzi własnego modelu.
+
+GDY NIE DZIAŁA
+"MissingMethod" lub "TypeLoad" w konsoli: zbuduj mody na plikach swojej gry (.NET SDK 6 lub nowszy).
+W folderach zrodlo-966 i zrodlo-682: dotnet build -c Release -p:GameDir="C:\ścieżka\do\kopii\gry"
+
+LICENCJA
+SCP-966: Enma Ai, https://scp-wiki.wikidot.com/scp-966. SCP-682: Dr Gears, https://scp-wiki.wikidot.com/scp-682.
+CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Zmiany: lżejsza siatka, tekstura, szkielet i animacje.

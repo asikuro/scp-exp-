@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- dotnet build -c Release -p:GameDir="C:\sciezka\do\kopii\gry"   (gra raz uruchomiona z MelonLoaderem) -->
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework><LangVersion>10</LangVersion><AssemblyName>SCP0966.Client</AssemblyName><RootNamespace>SCP0966.Client</RootNamespace>
+    <Il2Cpp Condition="'$(Il2Cpp)'==''">$(GameDir)\MelonLoader\Il2CppAssemblies</Il2Cpp><Melon Condition="'$(Melon)'==''">$(GameDir)\MelonLoader\net6</Melon>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo><EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="model.bin" LogicalName="model.bin" />
+    <Reference Include="$(Il2Cpp)\*.dll" Private="false" />
+    <Reference Include="$(Melon)\MelonLoader.dll" Private="false" /><Reference Include="$(Melon)\Il2CppInterop.Runtime.dll" Private="false" />
+  </ItemGroup>
+</Project>
